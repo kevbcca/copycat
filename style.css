@@ -1,5 +1,4 @@
-
-body {
+.body {
     margin: 0;
     font-family: Helvetica, Arial, sans-serif;
     background: #fff;
@@ -11,9 +10,9 @@ body {
     display: flex;
     align-items: center;
     gap: 12px;
-    padding: 0 28px;
-    height: 56px;
-    border-bottom: 1.5px solid #e0e0e0;
+    padding: 0 24px;
+    height: 64px;
+    border-bottom: 1px solid #e6e6e6;
     box-sizing: border-box;
     background: #fff;
     position: relative;
@@ -31,9 +30,9 @@ body {
 }
 
 .top-bar-logo {
-    width: 34px;
-    height: 34px;
-    margin-top: 2px;
+    width: 90px;
+    height: 30px;
+    margin-top: 0px;
 }
 
 .login-background {
@@ -60,10 +59,124 @@ body {
     .side-illustration {
         display: block;
         position: static;
-        width: 420px;
+        width: 520px;
         height: auto;
         max-height: 520px;
         object-fit: contain;
+    }
+
+    .login-container {
+        background: #ffffff;
+        box-shadow: 0 6px 20px rgba(45,46,47,0.08);
+        border-radius: 8px;
+    }
+
+    .footer-main-row {
+        align-items: center;
+    }
+
+    .footer-lists {
+        align-items: center;
+    }
+
+    .footer-dropdowns {
+        margin-left: 24px;
+    }
+}
+
+
+@media (max-width: 749px) {
+    .top-bar {
+        padding: 0 16px;
+        height: 56px;
+    }
+
+    .top-bar-logo {
+        width: 120px;
+        height: auto;
+    }
+
+    .login-container {
+        width: calc(100% - 40px);
+        padding: 20px;
+        box-sizing: border-box;
+    }
+
+    .login-title {
+        font-size: 22px;
+    }
+
+    .buttons .button {
+        padding: 10px 8px;
+        font-size: 0.95rem;
+    }
+
+    .side-illustration {
+        display: none;
+    }
+
+    /* Footer: stack lists and dropdowns vertically on small screens */
+    .footer-main-row {
+        flex-direction: column;
+        align-items: center;
+        gap: 12px;
+    }
+
+    .footer-lists {
+        flex-direction: column;
+        gap: 18px;
+        width: 100%;
+        max-width: 480px;
+        align-items: flex-start;
+        padding: 0 16px;
+        box-sizing: border-box;
+    }
+
+    .footer-section .list {
+        margin-right: 0;
+    }
+
+    .footer-dropdowns {
+        margin-left: 0;
+        align-items: flex-start;
+        width: 100%;
+        padding: 0 16px;
+        box-sizing: border-box;
+    }
+
+    .footer-dropdowns .select {
+        width: 160px;
+    }
+
+    .copyright-text {
+        padding: 0 16px;
+        font-size: 12px;
+    }
+}
+
+@media (min-width: 750px) and (max-width: 949px) {
+    /* tablet adjustments */
+    .login-container {
+        width: 420px;
+        padding: 28px;
+    }
+
+    .side-illustration {
+        display: none;
+    }
+
+    .footer-main-row {
+        flex-direction: row;
+        justify-content: center;
+        gap: 18px;
+        align-items: flex-start;
+    }
+
+    .footer-lists {
+        flex-direction: row;
+        gap: 28px;
+        width: auto;
+        max-width: 900px;
     }
 }
 
@@ -72,17 +185,15 @@ body {
     border-radius: 0;
     box-shadow: none;
     width: 340px;
-    padding: 38px 32px 28px 32px;
+    padding: 28px 22px 28px 22px;
     display: flex;
     flex-direction: column;
     align-items: center;
 }
 
-header {
+.login-title {
     margin-bottom: 14px;
 }
-
-
 
 .login-title {
     font-size: 26px;
@@ -127,9 +238,7 @@ header {
     padding: 0;
 }
 
-
-
-.login-form input {
+.login-form .input {
     padding: 12px 14px;
     margin-bottom: 14px;
     border-radius: 6px;
@@ -142,7 +251,7 @@ header {
     box-shadow: 0 1px 3px rgba(60,64,67,0.13);
 }
 
-.login-form input:focus {
+.login-form, .input:focus {
     outline: none;
     border-color: #0073bb;
     background: #fff;
@@ -179,7 +288,7 @@ header {
     font-family: Helvetica;
 }
 
-.separator span {
+.separator, .span {
     background: #fff;
     z-index: 1;
     padding: 0 12px;
@@ -202,36 +311,28 @@ header {
     margin-bottom: 12px;
 }
 
-
-
-.email-link {
-    color: #686868;
-    margin-top: 8px;
-    font-size: 1rem;
-    font-family: Helvetica;
-}
-
-.email-link a {
+.email-link, .via-email {
     color: #0073bb;
     font-weight: 700;
     text-decoration: none;
     transition: color 0.17s;
     font-family: Helvetica;
+    
 }
 
-.email-link a:hover {
+.via-email:hover {
     text-decoration: underline;
     color: #004f80;
 }
 
 .signup-link {
     margin-top: 10px;
-    font-size: 0.97rem;
+    font-size: 0.97;
     font-family: Helvetica;
     color: #686868;
 }
 
-.signup-link a {
+.signup-link .sign-up {
     color: #0073bb;
     text-decoration: none;
     font-weight: 700;
@@ -239,7 +340,7 @@ header {
     font-family: Helvetica;
 }
 
-.signup-link a:hover {
+.signup-link .sign-up:hover {
     text-decoration: underline;
     color: #004f80;
 }
@@ -249,7 +350,7 @@ header {
     align-items: center;
     justify-content: center;
     gap: 9px;
-    font-size: 1rem;
+    font-size: 1;
     padding: 10px 0;
     border-radius: 4px;
     border: 1px solid #cbcfd1;
@@ -264,46 +365,47 @@ header {
     font-family: Helvetica;
 }
 
-.button img {
+.button .button-imgs {
     width: 21px;
     height: 21px;
     object-fit: contain;
     background: transparent;
 }
 
-.button.google:hover {
+.button .google:hover {
     border: 1px solid #4285f4;
     background: #f3f6fa;
 }
 
-.button.apple:hover {
+.button .apple:hover {
     border: 1px solid #1a1a1a;
     background: #f5f5f5;
 }
 
 .bottom-bar {
     width: 100%;
-    background: #ededed;
+    background: #f0efef;
     border-top: 1px solid #e0e0e0;
     padding: 40px 0 16px 0;
     box-sizing: border-box;
     font-size: 13px;
-    color: #686868;
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
     font-family: Helvetica, Arial, sans-serif;
 }
+
 .footer-main-row {
     width: 100%;
-    max-width: 1220px;
+    max-width: 1600px;
     display: flex;
     gap: 28px;
-    margin-bottom: 12px;
+    margin: 0 auto 12px;
     flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
 }
-
 
 .footer-lists {
     display: flex;
@@ -311,15 +413,19 @@ header {
     gap: 52px;
     max-width: 960px;
     width: 100%;
-    margin-bottom: 0;
+    justify-content: space-between; /* distribute columns evenly */
+    margin: 0 auto;
+    box-sizing: border-box;
+    padding: 0 24px;
 }
-
 
 .footer-section {
-    min-width: 160px;
+    min-width: 140px;
+    text-align: center; /* center headings and list items */
 }
 
-.footer-section h4 {
+.footer-section .heading {
+    text-align: left;
     margin: 0 0 10px 0;
     color: #2d2e2f;
     font-size: 13px;
@@ -329,20 +435,24 @@ header {
     font-family: Helvetica, Arial, sans-serif;
 }
 
-.footer-section ul {
+.footer-section .list {
     list-style: none;
+    text-align: left;
     padding: 0;
     margin: 0;
+    text-align: center;
 }
 
-.footer-section li {
+.footer-section .list-data {
+    text-align: left;
     margin-bottom: 8px;
     font-size: 15px;
+    left: 150px;;
     color: #2d2e2f;
     font-family: Helvetica;
 }
 
-.footer-section li a {
+.footer-section .list-data .links {
     color: #686868;
     text-decoration: none;
     transition: color 0.18s;
@@ -350,43 +460,43 @@ header {
     font-size: 15px;
 }
 
-.footer-section li a:hover {
+.footer-section .list-data .links:hover {
     color: #0073bb;
     text-decoration: underline;
 }
 
 .footer-dropdowns {
-    display: flex;
-    align-items: flex-start;
-    flex-direction: column; 
-    margin-top: 40px; 
-    gap: 10px; 
-}
-
-
-.footer-dropdowns > div {
+    text-align: left;
     display: flex;
     flex-direction: column;
-    align-items: flex-start;
-    gap: 3px;
-    min-width: 100px;
-    width: auto;
-    padding: 0;
+    gap: 12px;
+    margin-left: 0;
+    align-items: center; /* center dropdown labels and selects */
 }
 
-.footer-dropdowns label {
+.footer-dropdowns .footer-row {
+    text-align: left;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    min-width: 100px;
+    align-items: center;
+}
+
+.footer-dropdowns .label {
+    text-align: left;
     font-family: Helvetica;
     font-size: 13px;
     color: #2d2e2f;
     font-weight: 900;
     text-transform: uppercase;
-    letter-spacing: 1.1px;
+    letter-spacing: 1px;
 }
 
-
-.footer-dropdowns select {
+.footer-dropdowns .select {
+    text-align: left;
     font-family: Helvetica;
-    font-size: 15px;
+    font-size: 13px;
     color: #686868;
     background: transparent;
     border: none;
@@ -406,4 +516,8 @@ header {
     text-align: center;
     line-height: 1.5;
     font-weight: 400;
+    max-width: 1600px;
+    margin: 8px auto 0;
+    padding: 0 24px;
+    box-sizing: border-box;
 }
